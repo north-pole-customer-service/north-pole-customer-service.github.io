@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruffle Flash Player</title>
+
+    <!-- Configure Ruffle BEFORE loading ruffle.js -->
+    <script>
+        window.RufflePlayer = window.RufflePlayer || {};
+        window.RufflePlayer.config = {
+            fontSources: ["malgun.ttf"],
+            defaultFonts: {
+                sans: ["Malgun Gothic"],
+                serif: ["Malgun Gothic"],
+                typewriter: ["Malgun Gothic"]
+            }
+        };
+    </script>
+
+    <!-- Loads the Ruffle Flash emulator -->
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #222;">
+
+    <object width="450" height="800">
+        <param name="movie" value="intro.swf?test=intro">
+        <embed src="intro.swf" width="450" height="800"></embed>
+    </object>
+
+</body>
+</html>
+
