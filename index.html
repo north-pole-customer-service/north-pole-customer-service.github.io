@@ -21,9 +21,13 @@ i\<!DOCTYPE html>
             player.style.height = "800px";
             document.getElementById("player").appendChild(player);
 
+            const urlParams = new URLSearchParams(window.location.search);
+
             player.load({
                 url: "intro.swf",
-                parameters: { test: "intro" }
+                parameters: {
+                    test: urlParams.get("test") || "intro"
+                }
             });
         });
     </script>
