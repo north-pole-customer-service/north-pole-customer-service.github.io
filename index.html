@@ -1,33 +1,33 @@
-<!DOCTYPE html>
+i\<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruffle Flash Player</title>
+    <script src="https://unpkg.com"></script>
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #222;">
 
-    <!-- Configure Ruffle BEFORE loading ruffle.js -->
+    <div id="player"></div>
+
     <script>
         window.RufflePlayer = window.RufflePlayer || {};
         window.RufflePlayer.config = {
             fontSources: ["malgun.ttf"],
-            defaultFonts: {
-                sans: ["Malgun Gothic"],
-                serif: ["Malgun Gothic"],
-                typewriter: ["Malgun Gothic"]
-            }
+            defaultFonts: { sans: ["Malgun Gothic"], serif: ["Malgun Gothic"], typewriter: ["Malgun Gothic"] }
         };
+
+        window.addEventListener("load", () => {
+            const player = window.RufflePlayer.newest().createPlayer();
+            player.style.width = "450px";
+            player.style.height = "800px";
+            document.getElementById("player").appendChild(player);
+
+            player.load({
+                url: "intro.swf",
+                parameters: { test: "intro" }
+            });
+        });
     </script>
-
-    <!-- Loads the Ruffle Flash emulator -->
-    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
-</head>
-<body style="display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #222;">
-
-    <object width="450" height="800">
-        <param name="movie" value="intro.swf">
-        <param name="flashvars" value="test=intro">
-        <embed src="intro.swf" flashvars="test=intro" width="450" height="800"></embed>
-    </object>
 
 </body>
 </html>
