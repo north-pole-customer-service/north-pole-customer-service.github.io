@@ -32,7 +32,12 @@ function addChatMessage(name:String, message:String):Void {
     setBubbleText(newBubble, name, message);
 
     // Position the bubble and update the Y tracker for the next message
-    newBubble._x = 20;
+    var isSelf:Boolean = (name.toLowerCase() == "you");
+    if (isSelf) {
+        newBubble._x = chatContainer._width - (newBubble._width);
+    } else {
+        newBubble._x = 20;
+    }
     newBubble._y = nextBubbleY;
     nextBubbleY += newBubble.textBox._height + bubbleSpacing;
 
@@ -69,11 +74,27 @@ function setBubbleText(bubble:MovieClip, name:String, message:String):Void {
     textBox._width = Math.min(maxTextWidth, textField._width) + (padding * 2);
     textBox._height = textField._height + nameText._height + (padding * 2);
 
-    // 3. Position the tail (if it exists)
-    if (bubble.tail != undefined) {
+    
+    // 4. Tint bubble by sender
+    var isSelf:Boolean = (name.toLowerCase() == "you");
+    var bubbleColor:Number = isSelf ? 0x0099FF : 0x009900;
+    var textColor:Number = isSelf ? 0x92D3FE : 0xFFFF00;
+
+    var boxColor:Color = new Color(textBox);
+    boxColor.setRGB(bubbleColor);
+    nameText.textColor = textColor;
+
+    // 3. Position the tail and set to matching color for bubble
+    if (isSelf) {
+        bubble.tail._xscale = -100;
+        bubble.tail._x = textBox._width + bubble.tail._width;
+
+        var tailColor:Color = new Color(bubble.tail);
+        tailColor.setRGB(bubbleColor);
+    } else {
         bubble.tail._x = -bubble.tail._width;
-        bubble.tail._y = textBox._height - bubble.tail._height;
     }
+    bubble.tail._y = textBox._height - bubble.tail._height;
 }
 
 // ==========================================
@@ -149,3 +170,4 @@ addChatMessage("ELF333", "3Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "4Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "5Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "6Just testing out the dynamic chat bubbles in AS2.");
+addChatMessage("YOU", "hi");
