@@ -56,26 +56,48 @@ function setBubbleText(bubble:MovieClip, name:String, message:String):Void {
     var textField:TextField = bubble.messageText;
     var textBox:MovieClip = bubble.textBox;
     var padding:Number = 10;
+    var minTextWidth:Number = 50;
     var maxTextWidth:Number = 250;
 
-    // 1. Wrap text at a fixed width
+    // 1. Configure wrapping & auto-sizing before assigning text
+    nameText.multiline = false;
+    nameText.wordWrap = false;
+    nameText.autoSize = "left";
     nameText.text = name;
+
     textField.multiline = true;
-    textField.wordWrap = true;
-    textField._width = maxTextWidth;
+    textField.wordWrap = false;
     textField.autoSize = "left";
     textField.text = message;
 
-    // 2. Position text and resize textBox to fit
+    // 2. Measure message unwrapped first to get its natural width
+    var naturalMsgWidth:Number = textField._width;
+
+    // 3. If wider than maxTextWidth, lock to maxTextWidth and wrap
+    if (naturalMsgWidth > maxTextWidth) {
+        textField.wordWrap = true;
+        textField._width = maxTextWidth;
+    }
+
+    // 4. Compute actual content box (accounts for short 1-line messages too)
+    var contentWidth:Number = Math.max(minTextWidth,
+            Math.min(maxTextWidth,
+                Math.max(nameText._width, textField._width)
+            )
+    );
+
+    // 5. Position text fields inside the bubble
     nameText._x = padding;
     nameText._y = padding;
-    textField._x = padding;
-    textField._y = padding + nameText._height;
-    textBox._width = Math.min(maxTextWidth, textField._width) + (padding * 2);
-    textBox._height = textField._height + nameText._height + (padding * 2);
 
+    textField._x = padding;
+    textField._y = nameText._y + nameText._height;
+
+    // 6. Resize textBox to wrap both fields
+    textBox._width = contentWidth + (padding * 2);
+    textBox._height = textField._height + nameText._height + (padding * 2);
     
-    // 4. Tint bubble by sender
+    // 7. Tint bubble by sender
     var isSelf:Boolean = (name.toLowerCase() == "you");
     var bubbleColor:Number = isSelf ? 0x0099FF : 0x009900;
     var textColor:Number = isSelf ? 0x92D3FE : 0xFFFF00;
@@ -84,7 +106,7 @@ function setBubbleText(bubble:MovieClip, name:String, message:String):Void {
     boxColor.setRGB(bubbleColor);
     nameText.textColor = textColor;
 
-    // 3. Position the tail and set to matching color for bubble
+    // 8. Position the tail and set to matching color for bubble
     if (isSelf) {
         bubble.tail._xscale = -100;
         bubble.tail._x = textBox._width + bubble.tail._width;
