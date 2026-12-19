@@ -20,7 +20,7 @@ chatContainer.setMask(chatMask);
 // ==========================================
 // 1. Spawn, Stack & Auto-Scroll
 // ==========================================
-function addChatMessage(name:String, message:String):Void {
+function spawnChatMessage(name:String, message:String):Void {
     bubbleCount++;
     var instanceName:String = "bubble_" + bubbleCount;
     var depth:Number = chatContainer.getNextHighestDepth();
@@ -185,6 +185,12 @@ this.onMouseMove = function():Void {
 // ==========================================
 // 5. Usage
 // ==========================================
+var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000);
+
+function addChatMessage(name:String, message:String):Void {
+    chatQueue.enqueue(name, message);
+}
+
 addChatMessage("ELF333", "Hey! How's it going?");
 addChatMessage("ELF333", "1Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "2Just testing out the dynamic chat bubbles in AS2.");
