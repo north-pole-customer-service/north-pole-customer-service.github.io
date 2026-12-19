@@ -14,6 +14,10 @@ var isDragging:Boolean = false;
 var dragStartY:Number = 0;
 var containerStartY:Number = 0;
 
+// Queue & typing indicator
+var typingBubble:TypingBubble = new TypingBubble(chatContainer, "TypingBubbleSymbol");
+var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000, refreshChatUI);
+
 // Apply mask to the chat message container
 chatContainer.setMask(chatMask);
 
@@ -40,6 +44,19 @@ function spawnChatMessage(name:String, message:String):Void {
     }
     newBubble._y = nextBubbleY;
     nextBubbleY += newBubble.textBox._height + bubbleSpacing;
+
+    refreshChatUI();
+}
+
+function refreshChatUI():Void {
+    var nextSender:String = chatQueue.peekSender();
+    var showTyping:Boolean = (nextSender != "") && (nextSender.toLowerCase() != "you");
+
+    if (showTyping) {
+        typingBubble.show(20, nextBubbleY);
+    } else {
+        typingBubble.hide();
+    }
 
     if (autoFollowLatest) {
         scrollToBottom();
@@ -96,7 +113,7 @@ function setBubbleText(bubble:MovieClip, name:String, message:String):Void {
     // 6. Resize textBox to wrap both fields
     textBox._width = contentWidth + (padding * 2);
     textBox._height = textField._height + nameText._height + (padding * 2);
-    
+
     // 7. Tint bubble by sender
     var isSelf:Boolean = (name.toLowerCase() == "you");
     var bubbleColor:Number = isSelf ? 0x0099FF : 0x009900;
@@ -122,6 +139,12 @@ function setBubbleText(bubble:MovieClip, name:String, message:String):Void {
 // ==========================================
 // 3. Scroll Bounds & Helpers
 // ==========================================
+function getContentHeight():Number {
+    var base:Number = Math.max(0, nextBubbleY - bubbleSpacing);
+    var typingBubbleHeight:Number = typingBubble.getHeight();
+    return (typingBubbleHeight > 0) ? (base + typingBubbleHeight + bubbleSpacing) : base;
+}
+
 function updateScrollbar(minY:Number, maxY:Number, contentHeight:Number):Void {
     if (scrollThumb == undefined || scrollTrack == undefined) {
         return;
@@ -139,7 +162,7 @@ function updateScrollbar(minY:Number, maxY:Number, contentHeight:Number):Void {
 
 function clampScroll():Void {
     var maxY:Number = chatContainerMaxY;
-    var contentHeight:Number = Math.max(0, nextBubbleY - bubbleSpacing);
+    var contentHeight:Number = getContentHeight();
     var minY:Number = Math.min(maxY, maxY + viewHeight - contentHeight);
 
     if (chatContainer._y < minY) chatContainer._y = minY;
@@ -150,7 +173,7 @@ function clampScroll():Void {
 
 function scrollToBottom():Void {
     var maxY:Number = chatContainerMaxY;
-    var contentHeight:Number = Math.max(0, nextBubbleY - bubbleSpacing);
+    var contentHeight:Number = getContentHeight();
     chatContainer._y = Math.min(maxY, maxY + viewHeight - contentHeight);
     clampScroll();
 }
@@ -185,10 +208,9 @@ this.onMouseMove = function():Void {
 // ==========================================
 // 5. Usage
 // ==========================================
-var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000);
-
 function addChatMessage(name:String, message:String):Void {
     chatQueue.enqueue(name, message);
+    refreshChatUI();
 }
 
 addChatMessage("ELF333", "Hey! How's it going?");
