@@ -18,6 +18,30 @@ var containerStartY:Number = 0;
 var typingBubble:TypingBubble = new TypingBubble(chatContainer, "TypingBubbleSymbol");
 var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000, refreshChatUI);
 
+// Draft staging & pre-written choice menu
+var pendingChoices:Array = [
+    "Sounds good!",
+    "Wait—what happened next?",
+    "I'm not sure about that."
+];
+
+var messageDraft:MessageDraft = new MessageDraft(
+    inputField,
+    sendButton,
+    function(message:String):Void {
+        addChatMessage("YOU", message);
+    }
+);
+
+var choiceMenu:ChoiceMenu = new ChoiceMenu(
+    _root, // Or a dedicated UI layer above chatContainer/chatMask
+    "ChoiceItemSymbol",
+    function(selectedMessage:String):Void {
+        messageDraft.setText(selectedMessage);
+        choiceMenu.close();
+    }
+);
+
 // Apply mask to the chat message container
 chatContainer.setMask(chatMask);
 
@@ -97,7 +121,7 @@ function scrollToBottom():Void {
 }
 
 // ==========================================
-// 3. Touch & Drag Scrolling
+// 3. Touch, Drag Scrolling & Reply Controls
 // ==========================================
 touchDrag.onPress = function():Void {
     isDragging = true;
@@ -123,6 +147,14 @@ this.onMouseMove = function():Void {
     updateAfterEvent();
 };
 
+replyButton.onPress = function():Void {
+    if (choiceMenu.isOpen()) {
+        choiceMenu.close();
+        return;
+    }
+    choiceMenu.open(pendingChoices, 20, replyButton._y - 10);
+};
+
 // ==========================================
 // 4. Usage
 // ==========================================
@@ -138,4 +170,3 @@ addChatMessage("ELF333", "3Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "4Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "5Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "6Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("YOU", "hi");
