@@ -39,7 +39,6 @@ class ChatGame {
         emitBubbles(ep.npcName, ep.intro);
         presentQuestion();
     }
-
     public function submitAnswer(answer:String):Void {
         var ep:Object = currentEpisode();
         if (done || ep == null || qIndex >= ep.questions.length) return;
@@ -50,7 +49,7 @@ class ChatGame {
         var dmg:Number = (choice.damage != undefined) ? Number(choice.damage) : 0;
         lives -= dmg;
 
-        if (choice.reply) wrapSay(ep.npcName, String(choice.reply), "");
+        emitBubbles(ep.npcName, choice.reply);
 
         if (lives <= 0) {
             finishEpisode(ep, false);
@@ -76,20 +75,17 @@ class ChatGame {
     }
 
     private function finishEpisode(ep:Object, cleared:Boolean):Void {
-        done = true;
         wrapChoices([]);
 
         if (cleared) {
             emitBubbles(ep.npcName, ep.outro);
-            wrapSay(ep.npcName, "It was pleasure assisting you today!", "");
             wrapBanner(ep.npcName + " left the chat");
             wrapBanner("Mission success");
         } else {
-            wrapSay(ep.npcName, "Once you are ready, please contact customer support again.", "");
             wrapBanner(ep.npcName + " left the chat");
             wrapBanner("Mission Failed");
         }
-
+        done = true;
     }
 
     private function emitBubbles(npcName:String, bubbles:Array):Void {
