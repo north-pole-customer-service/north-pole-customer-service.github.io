@@ -127,7 +127,7 @@ touchDrag.onPress = function():Void {
     isDragging = true;
     dragStartY = _root._ymouse;
     containerStartY = chatContainer._y;
-    autoFollowLatest = false; // Pause auto-snap while user manually scrolls
+    //autoFollowLatest = false; // Pause auto-snap while user manually scrolls
 };
 
 function stopChatDrag():Void {
