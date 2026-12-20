@@ -6,14 +6,14 @@ class ChatGame {
     private var episodes:Array;
     private var epIndex:Number = 0;
     private var qIndex:Number = 0;
-    private var score:Number = 0;
+    private var lives:Number = 3;
     private var done:Boolean = false;
 
     public function ChatGame(episodes:Array) {
         this.episodes = (episodes != undefined) ? episodes : [];
     }
 
-    public function getScore():Number { return score; }
+    public function getLives():Number { return lives; }
     public function getEpisodeIndex():Number { return epIndex; }
     public function isFinished():Boolean { return done; }
 
@@ -31,7 +31,7 @@ class ChatGame {
 
         epIndex = index;
         qIndex = 0;
-        score = 0;
+        lives = 3;
         done = false;
 
         var ep:Object = episodes[epIndex];
@@ -47,8 +47,15 @@ class ChatGame {
         var choice:Object = findChoice(ep.questions[qIndex].choices, answer);
         if (choice == null) return;
 
-        score += (choice.points != undefined) ? Number(choice.points) : 0;
+        var dmg:Number = (choice.damage != undefined) ? Number(choice.damage) : 0;
+        lives -= dmg;
+
         if (choice.reply) wrapSay(ep.npcName, String(choice.reply), "");
+
+        if (lives <= 0) {
+            finishEpisode(ep, false);
+            return;
+        }
 
         qIndex++;
         presentQuestion();
@@ -59,17 +66,30 @@ class ChatGame {
         if (ep == null) return;
 
         if (qIndex >= ep.questions.length) {
-            done = true;
-            wrapChoices([]);
-            emitBubbles(ep.npcName, ep.outro);
-            wrapSay(ep.npcName, "Episode " + (epIndex + 1) + " done—your score is " + score + ".", "");
-            wrapBanner(ep.npcName + " left the chat");
+            finishEpisode(ep, true);
             return;
         }
 
         var q:Object = ep.questions[qIndex];
         wrapChoices(choiceLabels(q.choices));
         emitBubbles(ep.npcName, q.bubbles);
+    }
+
+    private function finishEpisode(ep:Object, cleared:Boolean):Void {
+        done = true;
+        wrapChoices([]);
+
+        if (cleared) {
+            emitBubbles(ep.npcName, ep.outro);
+            wrapSay(ep.npcName, "It was pleasure assisting you today!", "");
+            wrapBanner(ep.npcName + " left the chat");
+            wrapBanner("Mission success");
+        } else {
+            wrapSay(ep.npcName, "Once you are ready, please contact customer support again.", "");
+            wrapBanner(ep.npcName + " left the chat");
+            wrapBanner("Mission Failed");
+        }
+
     }
 
     private function emitBubbles(npcName:String, bubbles:Array):Void {

@@ -16,7 +16,7 @@ var containerStartY:Number = 0;
 
 // Queue, typing indicator & game state
 var typingBubble:TypingBubble = new TypingBubble(chatContainer, "TypingBubbleSymbol");
-var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000, refreshChatUI);
+var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1500, refreshChatUI);
 var chatGame:ChatGame = new ChatGame(EpisodeData.getAll());
 var pendingChoices:Array = [];
 
