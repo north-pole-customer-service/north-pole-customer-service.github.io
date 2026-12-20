@@ -14,22 +14,22 @@ var isDragging:Boolean = false;
 var dragStartY:Number = 0;
 var containerStartY:Number = 0;
 
-// Queue & typing indicator
+// Queue, typing indicator & game state
 var typingBubble:TypingBubble = new TypingBubble(chatContainer, "TypingBubbleSymbol");
 var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1000, refreshChatUI);
+var chatGame:ChatGame = new ChatGame(EpisodeData.getAll());
+var pendingChoices:Array = [];
 
 // Draft staging & pre-written choice menu
-var pendingChoices:Array = [
-    "Sounds good!",
-    "Wait—what happened next?",
-    "I'm not sure about that."
-];
-
 var messageDraft:MessageDraft = new MessageDraft(
     inputField,
     sendButton,
     function(message:String):Void {
+        if (chatQueue.isBusy()) {
+            return;
+        }
         addChatMessage("YOU", message);
+        chatGame.submitAnswer(message);
     }
 );
 
@@ -37,6 +37,9 @@ var choiceMenu:ChoiceMenu = new ChoiceMenu(
     _root, // Or a dedicated UI layer above chatContainer/chatMask
     "ChoiceItemSymbol",
     function(selectedMessage:String):Void {
+        if (chatQueue.isBusy() || chatGame.isFinished()) {
+            return;
+        }
         messageDraft.setText(selectedMessage);
         choiceMenu.close();
     }
@@ -69,7 +72,31 @@ function spawnChatMessage(name:String, message:String, imageSymbolId:String):Voi
     refreshChatUI();
 }
 
+function setInputLocked(locked:Boolean):Void {
+    var enabled:Boolean = (!locked) && (!chatGame.isFinished());
+    var canPickChoice:Boolean = enabled && (pendingChoices.length > 0);
+
+    if (inputField != undefined) {
+        inputField._alpha = enabled ? 100 : 40;
+    }
+
+    if (sendButton != undefined) {
+        sendButton.enabled = enabled;
+        sendButton._alpha = enabled ? 100 : 40;
+    }
+
+    if (replyButton != undefined) {
+        replyButton.enabled = canPickChoice;
+        replyButton._alpha = canPickChoice ? 100 : 40;
+    }
+
+    if (!canPickChoice && choiceMenu.isOpen()) {
+        choiceMenu.close();
+    }
+}
+
 function refreshChatUI():Void {
+    var isBusy:Boolean = chatQueue.isBusy();
     var nextSender:String = chatQueue.peekSender().toLowerCase();
     var showTyping:Boolean = (nextSender != "") && (nextSender != "you") && (nextSender != "system");
 
@@ -78,6 +105,8 @@ function refreshChatUI():Void {
     } else {
         typingBubble.hide();
     }
+
+    setInputLocked(isBusy);
 
     if (autoFollowLatest) {
         scrollToBottom();
@@ -156,6 +185,10 @@ this.onMouseMove = function():Void {
 };
 
 replyButton.onPress = function():Void {
+    if (chatQueue.isBusy() || chatGame.isFinished() || pendingChoices.length == 0) {
+        return;
+    }
+
     if (choiceMenu.isOpen()) {
         choiceMenu.close();
         return;
@@ -164,7 +197,7 @@ replyButton.onPress = function():Void {
 };
 
 // ==========================================
-// 4. Usage
+// 4. Game Wiring & Start
 // ==========================================
 function addChatMessage(name:String, message:String, imageSymbolId:String):Void {
     chatQueue.enqueue(name, message, imageSymbolId);
@@ -175,13 +208,17 @@ function addSystemMessage(message:String):Void {
     addChatMessage("SYSTEM", message);
 }
 
-addSystemMessage("ELF333 joined the chat");
-addChatMessage("ELF333", "Hey! How's it going?");
-addChatMessage("ELF333", "Found this on the desk.", "ImgSurprised");
-addChatMessage("ELF333", "1Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("ELF333", "2Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("ELF333", "3Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("ELF333", "4Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("ELF333", "5Just testing out the dynamic chat bubbles in AS2.");
-addChatMessage("ELF333", "6Just testing out the dynamic chat bubbles in AS2.");
-addSystemMessage("ELF333 left the chat");
+chatGame.onSay = function(name:String, msg:String, img:String):Void {
+    addChatMessage(name, msg, img);
+};
+
+chatGame.onBanner = function(msg:String):Void {
+    addSystemMessage(msg);
+};
+
+chatGame.onChoices = function(choices:Array):Void {
+    pendingChoices = choices;
+    refreshChatUI();
+};
+
+chatGame.startEpisode(0);

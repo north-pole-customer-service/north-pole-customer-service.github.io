@@ -21,6 +21,10 @@ class MessageQueue {
         }
     }
 
+    public function isBusy():Boolean {
+        return (queue.length > 0) || (timerId != 0);
+    }
+
     public function peekSender():String {
         return (queue.length > 0) ? String(queue[0].name) : "";
     }
@@ -48,5 +52,6 @@ class MessageQueue {
 
         var item:Object = queue.shift();
         onNext(item.name, item.message, item.imageSymbolId);
+
     }
 }
