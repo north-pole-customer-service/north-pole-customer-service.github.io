@@ -4,6 +4,9 @@ class ChatBubble {
     private static var nextId:Number = 0;
 
     private var padding:Number = 10;
+    private var gap:Number = 8;
+    private var maxImageWidth:Number = 240;
+    private var maxImageHeight:Number = 180;
     private var minTextWidth:Number = 50;
     private var maxTextWidth:Number = 250;
     private var leftMargin:Number = 20;
@@ -14,7 +17,8 @@ class ChatBubble {
         name:String,
         message:String,
         y:Number,
-        containerWidth:Number
+        containerWidth:Number,
+        imageSymbolId:String
     ) {
         nextId++;
         bubbleClip = container.attachMovie(
@@ -22,7 +26,7 @@ class ChatBubble {
             "bubble_" + nextId,
             container.getNextHighestDepth()
         );
-        format(name, message);
+        layout(name, message, imageSymbolId);
         place(y, containerWidth, name);
     }
 
@@ -40,64 +44,84 @@ class ChatBubble {
         nextId = 0;
     }
 
-    private function format(name:String, message:String):Void {
+    private function layout(name:String, message:String, imageSymbolId:String):Void {
         var nameText:TextField = bubbleClip.nameText;
-        var textField:TextField = bubbleClip.messageText;
+        var messageText:TextField = bubbleClip.messageText;
         var textBox:MovieClip = bubbleClip.textBox;
+        var isSelf:Boolean = (name.toLowerCase() == "you");
 
-        // 1. Configure wrapping & auto-sizing before assigning text
+        // 1. Sender label
         nameText.multiline = false;
         nameText.wordWrap = false;
         nameText.autoSize = "left";
         nameText.text = name;
 
-        textField.multiline = true;
-        textField.wordWrap = false;
-        textField.autoSize = "left";
-        textField.text = message;
-
-        // 2. Measure message unwrapped first to get its natural width
-        var naturalMsgWidth:Number = textField._width;
-
-        // 3. If wider than maxTextWidth, lock to maxTextWidth and wrap
-        if (naturalMsgWidth > maxTextWidth) {
-            textField.wordWrap = true;
-            textField._width = maxTextWidth;
+        // 2. Optional photo
+        var photo:MovieClip = null;
+        if (imageSymbolId != undefined && imageSymbolId != null && imageSymbolId != "") {
+            photo = bubbleClip.attachMovie(imageSymbolId, "photo", bubbleClip.getNextHighestDepth());
+            if (photo != undefined) {
+                var scale:Number = Math.min(
+                    1,
+                    Math.min(maxImageWidth / photo._width, maxImageHeight / photo._height)
+                ) * 100;
+                photo._xscale = scale;
+                photo._yscale = scale;
+            }
         }
 
-        // 4. Compute actual content box (accounts for short 1-line messages too)
-        var contentWidth:Number = Math.max(
-            minTextWidth,
-            Math.min(maxTextWidth, Math.max(nameText._width, textField._width))
-        );
+        // 3. Message text (wrap if wider than maxTextWidth)
+        var hasMessage:Boolean = (message != undefined && message != null && message != "");
+        messageText.multiline = true;
+        messageText.wordWrap = false;
+        messageText.autoSize = "left";
+        messageText.text = hasMessage ? message : "";
 
-        // 5. Position text fields inside the bubble
+        if (hasMessage && messageText._width > maxTextWidth) {
+            messageText.wordWrap = true;
+            messageText._width = maxTextWidth;
+        }
+
+        // 4. Compute bubble size from widest element
+        var photoWidth:Number = (photo != undefined) ? photo._width : 0;
+        var msgWidth:Number = hasMessage ? messageText._width : 0;
+        var innerWidth:Number = Math.max(minTextWidth, Math.max(nameText._width, Math.max(msgWidth, photoWidth)));
+
+        // 5. Stack rows vertically using nextY
+        var nextY:Number = padding;
+
         nameText._x = padding;
-        nameText._y = padding;
+        nameText._y = nextY;
+        nextY += nameText._height;
 
-        textField._x = padding;
-        textField._y = nameText._y + nameText._height;
+        if (photo != undefined) {
+            nextY += gap;
+            photo._x = padding;
+            photo._y = nextY;
+            nextY += photo._height;
+        }
 
-        // 6. Resize textBox to wrap both fields
-        textBox._width = contentWidth + (padding * 2);
-        textBox._height = textField._height + nameText._height + (padding * 2);
+        if (hasMessage) {
+            nextY += gap;
+            messageText._x = padding;
+            messageText._y = nextY;
+            nextY += messageText._height;
+        }
 
-        // 7. Tint bubble by sender
-        var isSelf:Boolean = (name.toLowerCase() == "you");
+        textBox._width = innerWidth + (padding * 2);
+        textBox._height = nextY + padding;
+
+        // 6. Colors & tail
         var bubbleColor:Number = isSelf ? 0x0099FF : 0x009900;
-        var textColor:Number = isSelf ? 0x92D3FE : 0xFFFF00;
+        var nameColor:Number = isSelf ? 0x92D3FE : 0xFFFF00;
 
-        var boxColor:Color = new Color(textBox);
-        boxColor.setRGB(bubbleColor);
-        nameText.textColor = textColor;
+        new Color(textBox).setRGB(bubbleColor);
+        nameText.textColor = nameColor;
 
-        // 8. Position the tail and set to matching color for bubble
         if (isSelf) {
             bubbleClip.tail._xscale = -100;
             bubbleClip.tail._x = textBox._width + bubbleClip.tail._width;
-
-            var tailColor:Color = new Color(bubbleClip.tail);
-            tailColor.setRGB(bubbleColor);
+            new Color(bubbleClip.tail).setRGB(bubbleColor);
         } else {
             bubbleClip.tail._x = -bubbleClip.tail._width;
         }

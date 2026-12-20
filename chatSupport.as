@@ -48,13 +48,14 @@ chatContainer.setMask(chatMask);
 // ==========================================
 // 1. Spawn, Stack & Auto-Scroll
 // ==========================================
-function spawnChatMessage(name:String, message:String):Void {
+function spawnChatMessage(name:String, message:String, imageSymbolId:String):Void {
     var bubble:ChatBubble = new ChatBubble(
         chatContainer,
         name,
         message,
         nextBubbleY,
-        viewWidth
+        viewWidth,
+        imageSymbolId
     );
 
     nextBubbleY += bubble.getHeight() + bubbleSpacing;
@@ -158,12 +159,13 @@ replyButton.onPress = function():Void {
 // ==========================================
 // 4. Usage
 // ==========================================
-function addChatMessage(name:String, message:String):Void {
-    chatQueue.enqueue(name, message);
+function addChatMessage(name:String, message:String, imageSymbolId:String):Void {
+    chatQueue.enqueue(name, message, imageSymbolId);
     refreshChatUI();
 }
 
 addChatMessage("ELF333", "Hey! How's it going?");
+addChatMessage("ELF333", "Found this on the desk.", "ImgSurprised");
 addChatMessage("ELF333", "1Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "2Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "3Just testing out the dynamic chat bubbles in AS2.");

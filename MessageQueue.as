@@ -11,8 +11,9 @@ class MessageQueue {
         this.onEmpty = onEmpty;
     }
 
-    public function enqueue(name:String, message:String):Void {
-        queue.push({ name: name, message: message });
+    public function enqueue(name:String, message:String, imageSymbolId:String):Void {
+        var safeImageId:String = (imageSymbolId != undefined) ? imageSymbolId : "";
+        queue.push({ name: name, message: message, imageSymbolId: safeImageId });
 
         if (timerId == 0) {
             processNext();
@@ -46,6 +47,6 @@ class MessageQueue {
         }
 
         var item:Object = queue.shift();
-        onNext(item.name, item.message);
+        onNext(item.name, item.message, item.imageSymbolId);
     }
 }
