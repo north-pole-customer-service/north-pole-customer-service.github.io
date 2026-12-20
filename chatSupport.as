@@ -2,7 +2,7 @@
 // Chat & Mask Configuration
 // ==========================================
 var nextBubbleY:Number = 12;               // Relative Y inside chatContainer (top padding)
-var bubbleSpacing:Number = 12;            // Vertical gap between bubbles
+var bubbleSpacing:Number = 12;            // Vertical gap between bubbles/banners
 var chatContainerMaxY:Number = 50;        // Cannot scroll container down past y = 50
 
 var viewWidth:Number = Stage.width;       // Or replace with your fixed chat width if narrower
@@ -49,6 +49,13 @@ chatContainer.setMask(chatMask);
 // 1. Spawn, Stack & Auto-Scroll
 // ==========================================
 function spawnChatMessage(name:String, message:String, imageSymbolId:String):Void {
+    if (name != undefined && name.toLowerCase() == "system") {
+        var banner:SystemBanner = new SystemBanner(chatContainer, message, nextBubbleY, viewWidth);
+        nextBubbleY += banner.getHeight() + bubbleSpacing;
+        refreshChatUI();
+        return;
+    }
+
     var bubble:ChatBubble = new ChatBubble(
         chatContainer,
         name,
@@ -63,8 +70,8 @@ function spawnChatMessage(name:String, message:String, imageSymbolId:String):Voi
 }
 
 function refreshChatUI():Void {
-    var nextSender:String = chatQueue.peekSender();
-    var showTyping:Boolean = (nextSender != "") && (nextSender.toLowerCase() != "you");
+    var nextSender:String = chatQueue.peekSender().toLowerCase();
+    var showTyping:Boolean = (nextSender != "") && (nextSender != "you") && (nextSender != "system");
 
     if (showTyping) {
         typingBubble.show(20, nextBubbleY);
@@ -164,6 +171,11 @@ function addChatMessage(name:String, message:String, imageSymbolId:String):Void 
     refreshChatUI();
 }
 
+function addSystemMessage(message:String):Void {
+    addChatMessage("SYSTEM", message);
+}
+
+addSystemMessage("ELF333 joined the chat");
 addChatMessage("ELF333", "Hey! How's it going?");
 addChatMessage("ELF333", "Found this on the desk.", "ImgSurprised");
 addChatMessage("ELF333", "1Just testing out the dynamic chat bubbles in AS2.");
@@ -172,3 +184,4 @@ addChatMessage("ELF333", "3Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "4Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "5Just testing out the dynamic chat bubbles in AS2.");
 addChatMessage("ELF333", "6Just testing out the dynamic chat bubbles in AS2.");
+addSystemMessage("ELF333 left the chat");
