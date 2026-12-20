@@ -3,39 +3,35 @@ class EpisodeData {
         return [
             {
                 npcName: "ELF333",
-                intro: "Hey! How's it going?",
-                outro: "Nice work—you got them all.",
+                intro: [
+                    { text: "Hey! How's it going?", image: "" },
+                    { text: "Pulling up the case notes now.", image: "" }
+                ],
+                outro: [
+                    { text: "Nice work—you got them all.", image: "" },
+                    { text: "I'll file this before the next shift.", image: "" }
+                ],
                 questions: [
                     {
-                        prompt: "What was sitting on the desk in the photo?",
-                        image: "ImgSurprised",
-                        choices: ["A brass key", "A torn note", "A cold coffee mug"],
-                        correct: "A torn note",
-                        retryHint: "Look closer at the paper—try again.",
-                        points: 1
+                        bubbles: [
+                            { text: "Hold on, let me send the photo I took.", image: "" },
+                            { text: "What was sitting on the desk?", image: "ImgSurprised" }
+                        ],
+                        choices: [
+                            { label: "A brass key", reply: "No key in the frame, though it's shiny.", points: 0 },
+                            { label: "A torn note", reply: "Good eye—that scrap had the initials.", points: 2 },
+                            { label: "A cold coffee mug", reply: "Close to the edge, not what I meant.", points: 1 }
+                        ]
                     },
                     {
-                        prompt: "Which way did ELF333 go after locking the door?",
-                        image: "",
-                        choices: ["Up to the roof", "Down to the basement", "Out the back alley"],
-                        correct: "Down to the basement",
-                        retryHint: "Not quite—check the footsteps again.",
-                        points: 1
-                    }
-                ]
-            },
-            {
-                npcName: "ELF333",
-                intro: "Round two.",
-                outro: "See you in the next thread.",
-                questions: [
-                    {
-                        prompt: "Ready for the final lock code: 3 - 7 - ?",
-                        image: "",
-                        choices: ["1", "5", "9"],
-                        correct: "1",
-                        retryHint: "Close, but check the pattern one more time.",
-                        points: 2
+                        bubbles: [
+                            { text: "Ready for the final lock code: 3 - 7 - ?", image: "" }
+                        ],
+                        choices: [
+                            { label: "1", reply: "Spot on. Lock's open.", points: 2 },
+                            { label: "5", reply: "Off by a bit, moving on.", points: 0 },
+                            { label: "9", reply: "Too high, let's keep going.", points: 0 }
+                        ]
                     }
                 ]
             }

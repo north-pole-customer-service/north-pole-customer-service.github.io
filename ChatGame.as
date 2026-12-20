@@ -7,7 +7,6 @@ class ChatGame {
     private var epIndex:Number = 0;
     private var qIndex:Number = 0;
     private var score:Number = 0;
-    private var missedCurrent:Boolean = false;
     private var done:Boolean = false;
 
     public function ChatGame(episodes:Array) {
@@ -20,7 +19,7 @@ class ChatGame {
 
     public function getNpcName():String {
         var ep:Object = currentEpisode();
-        return (ep != null && ep.npcName) ? ep.npcName : "ELF333";
+        return (ep != null && ep.npcName) ? String(ep.npcName) : "ELF333";
     }
 
     public function startEpisode(index:Number):Void {
@@ -32,50 +31,70 @@ class ChatGame {
 
         epIndex = index;
         qIndex = 0;
-        missedCurrent = false;
+        score = 0;
         done = false;
 
         var ep:Object = episodes[epIndex];
         wrapBanner(ep.npcName + " joined the chat");
-        if (ep.intro) wrapSay(ep.npcName, ep.intro, "");
-        askQuestion();
+        emitBubbles(ep.npcName, ep.intro);
+        presentQuestion();
     }
 
     public function submitAnswer(answer:String):Void {
         var ep:Object = currentEpisode();
         if (done || ep == null || qIndex >= ep.questions.length) return;
 
-        var q:Object = ep.questions[qIndex];
-        if (answer == q.correct) {
-            if (!missedCurrent) {
-                score += (q.points != undefined) ? Number(q.points) : 1;
-            }
-            qIndex++;
-            missedCurrent = false;
-            wrapSay(ep.npcName, "Spot on!", "");
-            askQuestion();
-        } else {
-            missedCurrent = true;
-            wrapSay(ep.npcName, q.retryHint || "Not quite—try again.", "");
-        }
+        var choice:Object = findChoice(ep.questions[qIndex].choices, answer);
+        if (choice == null) return;
+
+        score += (choice.points != undefined) ? Number(choice.points) : 0;
+        if (choice.reply) wrapSay(ep.npcName, String(choice.reply), "");
+
+        qIndex++;
+        presentQuestion();
     }
 
-    private function askQuestion():Void {
+    private function presentQuestion():Void {
         var ep:Object = currentEpisode();
         if (ep == null) return;
 
         if (qIndex >= ep.questions.length) {
             done = true;
             wrapChoices([]);
-            wrapSay(ep.npcName, ep.outro || "Nice work—that wraps up this part.", "");
+            emitBubbles(ep.npcName, ep.outro);
             wrapSay(ep.npcName, "Episode " + (epIndex + 1) + " done—your score is " + score + ".", "");
             wrapBanner(ep.npcName + " left the chat");
             return;
         }
 
         var q:Object = ep.questions[qIndex];
-        wrapChoices(q.choices);
-        wrapSay(ep.npcName, q.prompt, q.image || "");
+        wrapChoices(choiceLabels(q.choices));
+        emitBubbles(ep.npcName, q.bubbles);
+    }
+
+    private function emitBubbles(npcName:String, bubbles:Array):Void {
+        if (bubbles == undefined) return;
+        for (var i:Number = 0; i < bubbles.length; i++) {
+            var b:Object = bubbles[i];
+            wrapSay(npcName, b.text || "", b.image || "");
+        }
+    }
+
+    private function choiceLabels(choices:Array):Array {
+        var out:Array = [];
+        if (choices == undefined) return out;
+        for (var i:Number = 0; i < choices.length; i++) {
+            out.push(String(choices[i].label));
+        }
+        return out;
+    }
+
+    private function findChoice(choices:Array, label:String):Object {
+        if (choices == undefined) return null;
+        for (var i:Number = 0; i < choices.length; i++) {
+            if (String(choices[i].label) == label) return choices[i];
+        }
+        return null;
     }
 
     private function currentEpisode():Object {
