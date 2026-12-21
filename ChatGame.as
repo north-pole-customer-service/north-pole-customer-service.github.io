@@ -83,7 +83,7 @@ class ChatGame {
             wrapBanner("Mission success");
         } else {
             wrapBanner(ep.npcName + " left the chat");
-            wrapBanner("Mission Failed");
+            wrapBanner("Mission Failed. Please contact customer support again.");
         }
         done = true;
     }
