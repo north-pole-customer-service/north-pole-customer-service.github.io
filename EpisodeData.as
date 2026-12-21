@@ -1,11 +1,18 @@
 class EpisodeData {
+    private static function pickRandom(list:Array):String {
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
     public static function getAll():Array {
+        var npc:String = "ELF" + String(Math.floor(Math.random() * 1000)+100);
+        var elfImg:String = pickRandom(["babyElf", "coolElf", "oldElf", "realElf", "houseElf", "scaryElf", "thorElf", "pixarElf"]);
+
         return [
             {
-                npcName: "ELF333",
+                npcName: npc,
                 intro: [
                     { text: "Merry Christmas!", image: "" },
-                    { text: "This is ELF333 from North Pole customer support.", image: "babyElf" }
+                    { text: "This is " + npc + " from North Pole customer support.", image: "babyElf" }
                 ],
                 questions: [
                     {
