@@ -3,7 +3,7 @@ var init_check = false;
 
 this.onEnterFrame = function() {
     if (!init_check) {
-        var saveData = SharedObject.getLocal("myGameSave");
+        _root.saveData = SharedObject.getLocal("myGameSave");
         if (saveData.data.coal_opened != undefined) {
             _root.coal_opened = saveData.data.coal_opened;
         }
