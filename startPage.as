@@ -24,7 +24,7 @@ this.onEnterFrame = function() {
     } 
     else if (_root.key == "coal_gift") {
         if (_root.walnut_opened) {
-            _root.curr_episode = 3;
+            _root.curr_episode = 2;
         } else {
             _root.curr_episode = 1;
         }
@@ -35,9 +35,9 @@ this.onEnterFrame = function() {
   	} 
     else if (_root.key == "fav_walnuts") {
         if (_root.coal_opened) {
-            _root.curr_episode = 3;
-        } else {
             _root.curr_episode = 2;
+        } else {
+            _root.curr_episode = 1;
         }
         _root.saveData.data.walnut_opened = true;
         saveData.flush();

@@ -17,7 +17,7 @@ class EpisodeData {
                 questions: [
                     {
                         bubbles: [
-                            { text: "How can I assist you on this joyful day?", image: "" }
+                            { text: "How can I assist you today?", image: "" }
                         ],
                         choices: [
                             {
@@ -39,15 +39,15 @@ class EpisodeData {
                             {
                                 label: "Yes, I got those three!",
                                 reply: [
-                                    { text: "Perfect!", image: "" }
+                                    { text: "Perfect!", image: "imgSmile" }
                                 ],
                                 damage: 0
                             },
                             {
                                 label: "No, not exactly.",
                                 reply: [
-                                    { text: "Hmm... Can you check again?", image: "" },
-                                    { text: "Once you are ready, please contact customer support again.", image: "" }
+                                    { text: "", image: "imgAngryCat" },
+                                    { text: "Once you are ready, contact customer support again.", image: "" }
                                 ],
                                 damage: 3
                             }
@@ -58,23 +58,23 @@ class EpisodeData {
                             { text: "There are two boxes:", image: "" },
                             { text: "Box 1", image: "imgPackage1" },
                             { text: "Box 2", image: "imgPackage2" },
-                            { text: "BUT, only ONE of them was actually made in the North Pole!", image: "" },
+                            { text: "BUT, you can only have ONE!", image: "" },
                             { text: "Which box would you pick?", image: "" }
                         ],
                         choices: [
                             {
                                 label: "Box 1",
                                 reply: [
-                                    { text: "Well, it's time to find out!", image: "" },
-                                    { text: "Please open the box 1 now.", image: "" }
+                                    { text: "Excellent choice!", image: "" },
+                                    { text: "Open the box 1 now!", image: "" }
                                 ],
                                 damage: 0
                             },
                             {
                                 label: "Box 2",
                                 reply: [
-                                    { text: "Well, see it for yourself!", image: "" },
-                                    { text: "Please open the box 2 now.", image: "" }
+                                    { text: "Terrific choice!", image: "" },
+                                    { text: "Open the box 2 now!", image: "" }
                                 ],
                                 damage: 0
                             }
@@ -89,30 +89,34 @@ class EpisodeData {
             {
                 npcName: "Santa",
                 intro: [
-                    { text: "HO HO HO!", image: "" },
-                    { text: "Merry Christmas Elizabete!", image: "" },
-                    { text: "", image: "imgSanta" }
+                    { text: "HO HO HO", image: "" },
+                    { text: "", image: "imgDancingSanta" }
                 ],
-                questions: [],
-                outro: [
-                    { text: "You were very naughty this year.", image: "" },
-                    { text: "But no one is nice without being naughty first.", image: "" },
-                    { text: "So go ahead and open the box2.", image: "" }
-                ]
-            },
-
-            {
-                npcName: "Santa",
-                intro: [
-                    { text: "HO HO HO!", image: "" },
-                    { text: "Merry Christmas Elizabete!", image: "" },
-                    { text: "", image: "imgSanta" }
+                questions: [
+                    {
+                        bubbles: [
+                            { text: "What are you waiting for?", image: "" },
+                            { text: "Go open all the other boxes!", image: "" }
+                        ],
+                        choices: [
+                            {
+                                label: "But one of your elf told me I can only have one.",
+                                reply: [
+                                    { text: "Forget what he said! I'm the boss!", image: "" },
+                                    { text: "Open them all!", image: "" }
+                                ],
+                                damage: 0
+                            },
+                            {
+                                label: "Will do!",
+                                reply: [],
+                                damage: 0
+                            }
+                        ]
+                    }
                 ],
-                questions: [],
                 outro: [
-                    { text: "You were very nice this year.", image: "" },
-                    { text: "But no one is nice without being naughty first.", image: "" },
-                    { text: "So go ahead and open the box1.", image: "" }
+                    { text: "", image: "imgSanta" }
                 ]
             },
             
@@ -125,7 +129,7 @@ class EpisodeData {
                 questions: [
                     {
                         bubbles: [
-                            { text: "How can I assist you on this joyful day?", image: "" }
+                            { text: "How can I assist you today?", image: "" }
                         ],
                         choices: [
                             {
@@ -139,7 +143,8 @@ class EpisodeData {
                     },
                     {
                         bubbles: [
-                            { text: "In that case, we will start a password recovery procedure.", image: "" }, { text: "I just need to check your identity.", image: "" },
+                            { text: "In that case, we will start a password recovery procedure.", image: "" }, 
+                            { text: "I just need to check your identity.", image: "" },
                             { text: "What is your name? (hint: Korean passport)", image: "" }
                         ],
                         choices: [
@@ -162,7 +167,7 @@ class EpisodeData {
                             {
                                 label: "엘리자베테",
                                 reply: [
-                                    { text: "Ok! That match your name!", image: "" }
+                                    { text: "Perfect! That match your name!", image: "" }
                                 ],
                                 damage: 0
                             }
@@ -170,52 +175,15 @@ class EpisodeData {
                     },
                     {
                         bubbles: [
-                            { text: "Now, a few more questions to verify you are the Elizabete.", image: "" },
-                            { text: "How many reindeer were needed for box3 shipping?", image: "" }
-                        ],
-                        choices: [
-                            {
-                                label: "0",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
-                                    { text: "(hint: post stamps)", image: "" }
-                                ],
-                                damage: 3 
-                            },
-                            {
-                                label: "1",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
-                                    { text: "(hint: post stamps)", image: "" }
-                                ],
-                                damage: 3
-                            },
-                            {
-                                label: "5",
-                                reply: [
-                                    { text: "Yes!!", image: "" }
-                                ],
-                                damage: 0
-                            },
-                            {
-                                label: "9",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
-                                    { text: "(hint: post stamps)", image: "" }
-                                ],
-                                damage: 3
-                            }
-                        ]
-                    },
-                    {
-                        bubbles: [
-                            { text: "How many rocks were shipped to you?", image: "" }
+                            { text: "Now I'm going to ask a few questions that you would know if you are Elizabete.", image: "" },
+                            { text: "How many rocks did Santa send you?", image: "" },
+                            { text: "(hint: The Rock)", image: "imgTheRock" }
                         ],
                         choices: [
                             {
                                 label: "13",
                                 reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
+                                    { text: "Sorry, I guess you are not the Elizabete.", image: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "" }
                                 ],
                                 damage: 3 
@@ -223,7 +191,7 @@ class EpisodeData {
                             {
                                 label: "14",
                                 reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
+                                    { text: "Sorry, I guess you are not the Elizabete.", image: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "" }
                                 ],
                                 damage: 3
@@ -231,7 +199,7 @@ class EpisodeData {
                             {
                                 label: "15",
                                 reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" },
+                                    { text: "Sorry, I guess you are not the Elizabete.", image: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "" }
                                 ],
                                 damage: 3
@@ -248,77 +216,41 @@ class EpisodeData {
 
                     {
                         bubbles: [
-                            { text: "Which glasses do Bug wear?", image: "" },
-                            { text: "Glasses 1", image: "imgGlasses1" },
-                            { text: "Glasses 2", image: "imgGlasses2" },
-                            { text: "Glasses 3", image: "imgGlasses3" },
-                            { text: "Glasses 4", image: "imgGlasses4" }
+                            { text: "Now, question about you Dog.", image: "" },
+                            { text: "Which one is REAL photo of Rocky?", image: "" },
+                            { text: "Rocky 1", image: "imgDogNoHat" },
+                            { text: "Rocky 2", image: "imgDogSunGlasses" },
+                            { text: "Rocky 3", image: "imgDogOg" },
+                            { text: "Rocky 4", image: "imgDogSantaHat" }
                         ],
                         choices: [
                             {
-                                label: "Glasses 1",
+                                label: "Rocky 1",
+                                reply: [
+                                    { text: "Rocky would be disappointed...", image: "" }
+                                ],
+                                damage: 3
+                            },
+                            {
+                                label: "Rocky 2",
+                                reply: [
+                                    { text: "Rocky would be disappointed...", image: "" }
+                                ],
+                                damage: 3
+                            },
+                            {
+                                label: "Rocky 3",
                                 reply: [
                                     { text: "Exactly!", image: "" }
                                 ],
                                 damage: 0
                             },
                             {
-                                label: "Glasses 2",
+                                label: "Rocky 4",
                                 reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
+                                    { text: "Rocky would be disappointed...", image: "" }
                                 ],
                                 damage: 3
-                            },
-                            {
-                                label: "Glasses 3",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
-                                ],
-                                damage: 3
-                            },
-                            {
-                                label: "Glasses 4",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
-                                ],
-                                damage: 3
-                            }
-                        ]
-                    },
-
-                    {
-                        bubbles: [
-                            { text: "We are almost done. Thank you for your patient.", image: "" },
-                            { text: "How many calls did you have with Bug this year (2026)?", image: "" }
-                        ],
-                        choices: [
-                            {
-                                label: "19",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
-                                ],
-                                damage: 3 
-                            },
-                            {
-                                label: "21",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
-                                ],
-                                damage: 3
-                            },
-                            {
-                                label: "23",
-                                reply: [
-                                    { text: "Sorry, I can't verify that you are the Elizabete.", image: "" }
-                                ],
-                                damage: 3
-                            },
-                            {
-                                label: "25",
-                                reply: [
-                                    { text: "Right on the money!", image: "" }
-                                ],
-                                damage: 0
                             }
                         ]
                     },
