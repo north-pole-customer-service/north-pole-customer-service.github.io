@@ -5,7 +5,7 @@ class EpisodeData {
 
     public static function getAll():Array {
         var npc:String = "ELF" + String(Math.floor(Math.random() * 1000)+100);
-        var elfImg:String = pickRandom(["babyElf", "coolElf", "oldElf", "realElf", "houseElf", "scaryElf", "thorElf", "pixarElf"]);
+        var elfImg:String = pickRandom(["coolElf", "oldElf", "realElf", "houseElf", "scaryElf", "thorElf", "pixarElf", "evilElf"]);
 
         return [
             {
@@ -58,7 +58,7 @@ class EpisodeData {
                             { text: "There are two boxes:", image: "" },
                             { text: "Box 1", image: "imgPackage1" },
                             { text: "Box 2", image: "imgPackage2" },
-                            { text: "BUT, only ONE of them was made in the North Pole!", image: "" },
+                            { text: "BUT, only ONE of them was actually made in the North Pole!", image: "" },
                             { text: "Which box would you pick?", image: "" }
                         ],
                         choices: [
@@ -87,21 +87,21 @@ class EpisodeData {
             },
             
             {
-                npcName: "Grinch",
+                npcName: npc,
                 intro: [
-                    { text: "Well, Well", image: "" },
-                    { text: "If you lie, you don't deserve a gift.", image: "babyElf" }
+                    { text: "Merry Christmas!", image: "" },
+                    { text: "This is " + npc + " from North Pole customer support.", image: elfImg }
                 ],
                 questions: [
                     {
                         bubbles: [
-                            { text: "", image: "" }
+                            { text: "How can I assist you on this joyful day?", image: "" }
                         ],
                         choices: [
                             {
-                                label: "",
+                                label: "How can I open box 3? I don't know the password.",
                                 reply: [
-                                    { text: "Oh my Santa!!", image: "" }
+                                    { text: "Ahhh I see, you forgot your password!", image: "" }
                                 ],
                                 damage: 0
                             }
@@ -109,37 +109,38 @@ class EpisodeData {
                     },
                     {
                         bubbles: [
-                            { text: "How many reindeers are on the packages?", image: "imgSurprised" }
+                            { text: "In that case, we will start a password recovery procedure", image: "" },
+                            { text: "I just need to check your identity.", image: "" },
+                            { text: "What is your name? (hint: Korean passport)", image: "" }
                         ],
                         choices: [
                             {
-                                label: "7",
+                                label: "엘리자베트",
                                 reply: [
-                                    { text: "Perfect!", image: "" }
+                                    { text: "Elizabeth? Your majesty?", image: "queenOfEngland" },
+                                    { text: "Sorry, your identity doesn't match.", image: "" }
+                                ],
+                                damage: 3 
+                            },
+                            {
+                                label: "엘리자베타",
+                                reply: [
+                                    { text: "Elizabetta? Italian footballer?", image: "italianFootballer" },
+                                    { text: "Sorry, your identity doesn't match.", image: "" }
+                                ],
+                                damage: 3
+                            },
+                            {
+                                label: "엘리자베테",
+                                reply: [
+                                    { text: "Yes! Thank you.", image: "" }
                                 ],
                                 damage: 0
-                            },
-                            {
-                                label: "8",
-                                reply: [
-                                    { text: "Hmm... Can you check again?", image: "" },
-                                    { text: "Once you are ready, please contact customer support again.", image: "" }
-                                ],
-                                damage: 3
-                            },
-                            {
-                                label: "9",
-                                reply: [
-                                    { text: "Hmm... Can you check again?", image: "" },
-                                    { text: "Once you are ready, please contact customer support again.", image: "" }
-                                ],
-                                damage: 3
                             }
                         ]
                     }
                 ],
                 outro: [
-                    { text: "And I'm not sure about the other package. It seems like someone else sent it to you.", image: "" },
                     { text: "It was a pleasure assisting you today!", image: "" }
                 ]
             }

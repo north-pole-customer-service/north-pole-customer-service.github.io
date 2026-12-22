@@ -20,6 +20,8 @@ var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1500, refreshCha
 var chatGame:ChatGame = new ChatGame(EpisodeData.getAll());
 var pendingChoices:Array = [];
 
+var curr_episode = 1;
+
 // Draft staging & pre-written choice menu
 var messageDraft:MessageDraft = new MessageDraft(
     inputField,
@@ -221,4 +223,4 @@ chatGame.onChoices = function(choices:Array):Void {
     refreshChatUI();
 };
 
-chatGame.startEpisode(0);
+chatGame.startEpisode(curr_episode);
