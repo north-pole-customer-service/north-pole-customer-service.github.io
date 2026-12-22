@@ -111,7 +111,7 @@ class EpisodeData {
                 questions: [],
                 outro: [
                     { text: "You were very nice this year.", image: "" },
-                    { text: "But sometime people have to be naughty to learn and grow.", image: "" },
+                    { text: "But no one is nice without being naughty first.", image: "" },
                     { text: "So go ahead and open the box1.", image: "" }
                 ]
             },

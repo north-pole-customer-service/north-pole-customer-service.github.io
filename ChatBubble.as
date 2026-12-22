@@ -49,6 +49,7 @@ class ChatBubble {
         var messageText:TextField = bubbleClip.messageText;
         var textBox:MovieClip = bubbleClip.textBox;
         var isSelf:Boolean = (name.toLowerCase() == "you");
+        var isSanta:Boolean = (name.toLowerCase() == "santa");
 
         // 1. Sender label
         nameText.multiline = false;
@@ -112,16 +113,16 @@ class ChatBubble {
         textBox._height = nextY + padding;
 
         // 6. Colors & tail
-        var bubbleColor:Number = isSelf ? 0x0099FF : 0x009900;
+        var bubbleColor:Number =  isSelf ? 0x0099FF : (isSanta? 0x990000 : 0x009900);
         var nameColor:Number = isSelf ? 0x92D3FE : 0xFFFF00;
 
         new Color(textBox).setRGB(bubbleColor);
+        new Color(bubbleClip.tail).setRGB(bubbleColor);
         nameText.textColor = nameColor;
 
         if (isSelf) {
             bubbleClip.tail._xscale = -100;
             bubbleClip.tail._x = textBox._width + bubbleClip.tail._width;
-            new Color(bubbleClip.tail).setRGB(bubbleColor);
         } else {
             bubbleClip.tail._x = -bubbleClip.tail._width;
         }
