@@ -85,6 +85,36 @@ class EpisodeData {
                     { text: "It was a pleasure assisting you today!", image: "" }
                 ]
             },
+
+            {
+                npcName: "Santa",
+                intro: [
+                    { text: "HO HO HO!", image: "" },
+                    { text: "Merry Christmas Elizabete!", image: "" },
+                    { text: "", image: "imgSanta" }
+                ],
+                questions: [],
+                outro: [
+                    { text: "You were very naughty this year.", image: "" },
+                    { text: "But no one is nice without being naughty first.", image: "" },
+                    { text: "So go ahead and open the box2.", image: "" }
+                ]
+            },
+
+            {
+                npcName: "Santa",
+                intro: [
+                    { text: "HO HO HO!", image: "" },
+                    { text: "Merry Christmas Elizabete!", image: "" },
+                    { text: "", image: "imgSanta" }
+                ],
+                questions: [],
+                outro: [
+                    { text: "You were very nice this year.", image: "" },
+                    { text: "But sometime people have to be naughty to learn and grow.", image: "" },
+                    { text: "So go ahead and open the box1.", image: "" }
+                ]
+            },
             
             {
                 npcName: npc,
