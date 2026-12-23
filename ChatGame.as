@@ -34,6 +34,10 @@ class ChatGame {
         lives = 3;
         done = false;
 
+        if (_root.saveData.data.qIndex != undefined) {
+            qIndex = _root.saveData.data.qIndex;
+        }
+
         var ep:Object = episodes[epIndex];
         wrapBanner(ep.npcName + " joined the chat");
         emitBubbles(ep.npcName, ep.intro);
@@ -79,10 +83,14 @@ class ChatGame {
         wrapChoices([]);
 
         if (cleared) {
+            _root.saveData.data.qIndex = 0; // reset question to begining for episode
+            _root.saveData.flush();
             emitBubbles(ep.npcName, ep.outro);
             wrapBanner(ep.npcName + " left the chat");
             wrapBanner("Mission success");
         } else {
+            _root.saveData.data.qIndex = qIndex;
+            _root.saveData.flush();
             wrapBanner(ep.npcName + " left the chat");
             wrapBanner("Mission Failed. Please contact customer support again.");
         }

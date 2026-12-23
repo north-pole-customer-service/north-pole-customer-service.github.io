@@ -33,7 +33,7 @@ class EpisodeData {
                     },
                     {
                         bubbles: [
-                            { text: "Did you get these three packages?", image: "imgPackages", sound: "" }
+                            { text: "Did you get these three boxes?", image: "imgPackages", sound: "" }
                         ],
                         choices: [
                             {
@@ -47,7 +47,7 @@ class EpisodeData {
                                 label: "No, not exactly.",
                                 reply: [
                                     { text: "", image: "imgAngryCat", sound: "" },
-                                    { text: "Once you are ready, contact customer support again.", image: "", sound: "" }
+                                    { text: "Get those three boxes ready!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             }
@@ -183,7 +183,7 @@ class EpisodeData {
                             {
                                 label: "13",
                                 reply: [
-                                    { text: "Sorry, I guess you are not the Elizabete.", image: "", sound: "" },
+                                    { text: "Wrong! Also look for the hidden 'Rocks'!", image: "", sound: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "", sound: "" }
                                 ],
                                 damage: 3
@@ -191,7 +191,7 @@ class EpisodeData {
                             {
                                 label: "14",
                                 reply: [
-                                    { text: "Sorry, I guess you are not the Elizabete.", image: "", sound: "" },
+                                    { text: "Wrong! Also look for the hidden 'Rocks'!", image: "", sound: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "", sound: "" }
                                 ],
                                 damage: 3
@@ -199,7 +199,7 @@ class EpisodeData {
                             {
                                 label: "15",
                                 reply: [
-                                    { text: "Sorry, I guess you are not the Elizabete.", image: "", sound: "" },
+                                    { text: "Wrong! Also look for the hidden 'Rocks'!", image: "", sound: "" },
                                     { text: "(hint: wooden box and walnut jar)", image: "", sound: "" }
                                 ],
                                 damage: 3
@@ -227,14 +227,14 @@ class EpisodeData {
                             {
                                 label: "Rocky 1",
                                 reply: [
-                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
+                                    { text: "NO! You did not take that photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
                             {
                                 label: "Rocky 2",
                                 reply: [
-                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
+                                    { text: "NO! You did not take that photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
@@ -242,14 +242,14 @@ class EpisodeData {
                                 label: "Rocky 3",
                                 reply: [
                                     { text: "Exactly!", image: "", sound: "" },
-                                    { text: "You took this photo last Christmas (2025).", image: "", sound: "" }
+                                    { text: "You actually took it last Christmas!", image: "", sound: "" }
                                 ],
                                 damage: 0
                             },
                             {
                                 label: "Rocky 4",
                                 reply: [
-                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
+                                    { text: "NO! You did not take that photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             }
@@ -258,7 +258,7 @@ class EpisodeData {
                     {
                         bubbles: [
                             { text: "Ok, now the music.", image: "", sound: "" },
-                            { text: "Which song is not sang by Kanye West AI?", image: "", sound: "" },
+                            { text: "Which song is not sang by Kanye West's voice?", image: "", sound: "" },
                             { text: "Song 1", image: "", sound: "sndKanyeJesusWalk" },
                             { text: "Song 2", image: "", sound: "sndTravisFollowGod" },
                             { text: "Song 3", image: "", sound: "sndKanyeGodIs" },
@@ -268,7 +268,7 @@ class EpisodeData {
                             {
                                 label: "Song 1",
                                 reply: [
-                                    { text: "'Jesus Walk' sang by Motown Kanye AI.", image: "", sound: "" }
+                                    { text: "Nope! 'Jesus Walk' sang by Motown Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
@@ -283,14 +283,14 @@ class EpisodeData {
                             {
                                 label: "Song 3",
                                 reply: [
-                                    { text: "'God Is' sang by Blues Kanye AI.", image: "", sound: "" }
+                                    { text: "Nope! 'God Is' sang by Blues Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3 
                             },
                             {
                                 label: "Song 4",
                                 reply: [
-                                    { text: "'Flashing Light' sang by Jazz Kanye AI.", image: "", sound: "" }
+                                    { text: "Nope! 'Flashing Light' sang by Jazz Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3
                             }
@@ -328,10 +328,7 @@ class EpisodeData {
                 outro: [
                     { text: "Certainly.", image: "", sound: "" },
                     { text: "I now verify that you are indeed Elizabete.", image: "", sound: "" },
-                    { text: "The password for box3 is:", image: "", sound: "" },
-                    { text: "Your birthday (Month, day).", image: "", sound: "" },
-                    { text: "Unlock the box and open it by sliding lid up.", image: "imgSlidingLid", sound: "" },
-                    { text: "It was a pleasure assisting you today!", image: "", sound: "" }
+                    { text: "The password for box3 is your birthday. Unlock the box and open it by sliding the lid up.\n\nIt was a pleasure assisting you today!", image: "imgSlidingLid", sound: "" }
                 ]
             }
         ];
