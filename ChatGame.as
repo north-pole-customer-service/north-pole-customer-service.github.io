@@ -39,6 +39,7 @@ class ChatGame {
         emitBubbles(ep.npcName, ep.intro);
         presentQuestion();
     }
+
     public function submitAnswer(answer:String):Void {
         var ep:Object = currentEpisode();
         if (done || ep == null || qIndex >= ep.questions.length) return;
@@ -92,7 +93,7 @@ class ChatGame {
         if (bubbles == undefined) return;
         for (var i:Number = 0; i < bubbles.length; i++) {
             var b:Object = bubbles[i];
-            wrapSay(npcName, b.text || "", b.image || "");
+            wrapSay(npcName, b.text || "", b.image || "", b.sound || "");
         }
     }
 
@@ -117,8 +118,8 @@ class ChatGame {
         return (epIndex >= 0 && epIndex < episodes.length) ? episodes[epIndex] : null;
     }
 
-    private function wrapSay(name:String, text:String, img:String):Void {
-        if (onSay != undefined) onSay(name, text, img);
+    private function wrapSay(name:String, text:String, img:String, soundId:String):Void {
+        if (onSay != undefined) onSay(name, text, img, soundId);
     }
 
     private function wrapBanner(text:String):Void {

@@ -20,7 +20,6 @@ var chatQueue:MessageQueue = new MessageQueue(spawnChatMessage, 1500, refreshCha
 var chatGame:ChatGame = new ChatGame(EpisodeData.getAll());
 var pendingChoices:Array = [];
 
-
 // Draft staging & pre-written choice menu
 var messageDraft:MessageDraft = new MessageDraft(
     inputField,
@@ -29,7 +28,7 @@ var messageDraft:MessageDraft = new MessageDraft(
         if (chatQueue.isBusy()) {
             return;
         }
-        addChatMessage("YOU", message);
+        addChatMessage("YOU", message, "", "");
         chatGame.submitAnswer(message);
     }
 );
@@ -52,7 +51,7 @@ chatContainer.setMask(chatMask);
 // ==========================================
 // 1. Spawn, Stack & Auto-Scroll
 // ==========================================
-function spawnChatMessage(name:String, message:String, imageSymbolId:String):Void {
+function spawnChatMessage(name:String, message:String, imageSymbolId:String, soundId:String):Void {
     if (name != undefined && name.toLowerCase() == "system") {
         var banner:SystemBanner = new SystemBanner(chatContainer, message, nextBubbleY, viewWidth);
         nextBubbleY += banner.getHeight() + bubbleSpacing;
@@ -66,7 +65,8 @@ function spawnChatMessage(name:String, message:String, imageSymbolId:String):Voi
         message,
         nextBubbleY,
         viewWidth,
-        imageSymbolId
+        imageSymbolId,
+        soundId
     );
 
     nextBubbleY += bubble.getHeight() + bubbleSpacing;
@@ -200,17 +200,17 @@ replyButton.onPress = function():Void {
 // ==========================================
 // 4. Game Wiring & Start
 // ==========================================
-function addChatMessage(name:String, message:String, imageSymbolId:String):Void {
-    chatQueue.enqueue(name, message, imageSymbolId);
+function addChatMessage(name:String, message:String, imageSymbolId:String, soundId:String):Void {
+    chatQueue.enqueue(name, message, imageSymbolId, soundId);
     refreshChatUI();
 }
 
 function addSystemMessage(message:String):Void {
-    addChatMessage("SYSTEM", message);
+    addChatMessage("SYSTEM", message, "", "");
 }
 
-chatGame.onSay = function(name:String, msg:String, img:String):Void {
-    addChatMessage(name, msg, img);
+chatGame.onSay = function(name:String, msg:String, img:String, soundId:String):Void {
+    addChatMessage(name, msg, img, soundId);
 };
 
 chatGame.onBanner = function(msg:String):Void {
