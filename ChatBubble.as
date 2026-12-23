@@ -2,7 +2,7 @@ class ChatBubble {
     public var bubbleClip:MovieClip;
 
     private static var nextId:Number = 0;
-    private static var activeSound:Sound = null;
+    private static var playingBubble:ChatBubble = null;
 
     private var padding:Number = 10;
     private var gap:Number = 8;
@@ -14,6 +14,11 @@ class ChatBubble {
     private var rightMargin:Number = 20;
     private var soundGap:Number = 6;
 
+    private var soundId:String = "";
+    private var speakerClip:MovieClip = null;
+    private var sound:Sound = null;
+    private var pausedAtMs:Number = 0;
+
     public function ChatBubble(
         container:MovieClip,
         name:String,
@@ -24,12 +29,13 @@ class ChatBubble {
         soundId:String
     ) {
         nextId++;
+        this.soundId = (soundId != undefined && soundId != null) ? soundId : "";
         bubbleClip = container.attachMovie(
             "BubbleSymbol",
             "bubble_" + nextId,
             container.getNextHighestDepth()
         );
-        layout(name, message, imageSymbolId, soundId);
+        layout(name, message, imageSymbolId);
         place(y, containerWidth, name);
     }
 
@@ -40,17 +46,68 @@ class ChatBubble {
     public function place(y:Number, containerWidth:Number, name:String):Void {
         var isSelf:Boolean = (name.toLowerCase() == "you");
         var totalWidth:Number = bubbleClip.textBox._width +
-            ((bubbleClip.speakerBtn != undefined) ? (soundGap + bubbleClip.speakerBtn._width) : 0);
+            ((speakerClip != null) ? (soundGap + speakerClip._width) : 0);
 
         bubbleClip._x = isSelf ? (containerWidth - totalWidth - rightMargin) : leftMargin;
         bubbleClip._y = y;
     }
 
     public static function resetCounter():Void {
+        if (playingBubble != null) {
+            playingBubble.stopSound();
+        }
         nextId = 0;
     }
 
-    private function layout(name:String, message:String, imageSymbolId:String, soundId:String):Void {
+    public function toggleSound():Void {
+        if (soundId == "") return;
+
+        // Pause this bubble (keeps pausedAtMs so clicking again resumes)
+        if (playingBubble == this && sound != null) {
+            pausedAtMs = Number(sound.position) || 0;
+            sound.stop();
+            playingBubble = null;
+            setSpeakerIcon("speaker");
+            return;
+        }
+
+        // Stop whichever bubble is currently playing
+        if (playingBubble != null) {
+            playingBubble.stopSound();
+        }
+
+        if (sound == null) {
+            sound = new Sound(bubbleClip);
+            sound.attachSound(soundId);
+            var owner:ChatBubble = this;
+            sound.onSoundComplete = function():Void {
+                owner.stopSound();
+            };
+        }
+
+        sound.start(pausedAtMs / 1000, 1);
+        playingBubble = this;
+        setSpeakerIcon("pause");
+    }
+
+    public function stopSound():Void {
+        if (sound != null) {
+            sound.stop();
+        }
+        pausedAtMs = 0;
+        if (playingBubble == this) {
+            playingBubble = null;
+        }
+        setSpeakerIcon("speaker");
+    }
+
+    private function setSpeakerIcon(frameLabel:String):Void {
+        if (speakerClip != null) {
+            speakerClip.gotoAndStop(frameLabel);
+        }
+    }
+
+    private function layout(name:String, message:String, imageSymbolId:String):Void {
         var nameText:TextField = bubbleClip.nameText;
         var messageText:TextField = bubbleClip.messageText;
         var textBox:MovieClip = bubbleClip.textBox;
@@ -134,30 +191,24 @@ class ChatBubble {
         }
         bubbleClip.tail._y = textBox._height - bubbleClip.tail._height;
 
-        // 7. Optional clickable speaker icon
-        if (soundId != undefined && soundId != null && soundId != "") {
+        // 7. Optional clickable speaker / pause icon
+        if (soundId != "") {
             var speaker:MovieClip = bubbleClip.attachMovie(
                 "SpeakerIconSymbol",
                 "speakerBtn",
                 bubbleClip.getNextHighestDepth()
             );
             if (speaker != undefined) {
+                speakerClip = speaker;
+                setSpeakerIcon("speaker");
                 speaker._y = Math.round((textBox._height - speaker._height) * 0.5);
                 speaker._x = isSelf ? (-speaker._width - soundGap) : (textBox._width + soundGap);
+
+                var owner:ChatBubble = this;
                 speaker.onRelease = function():Void {
-                    ChatBubble.playSound(soundId);
+                    owner.toggleSound();
                 };
             }
         }
-    }
-
-    private static function playSound(soundId:String):Void {
-        if (activeSound != null) {
-            activeSound.stop();
-        }
-        var s:Sound = new Sound();
-        s.attachSound(soundId);
-        s.start(0, 1);
-        activeSound = s;
     }
 }

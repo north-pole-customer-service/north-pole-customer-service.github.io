@@ -216,7 +216,7 @@ class EpisodeData {
 
                     {
                         bubbles: [
-                            { text: "Now, question about you Dog.", image: "", sound: "" },
+                            { text: "Now, question about your Dog.", image: "", sound: "" },
                             { text: "Which one is REAL photo of Rocky?", image: "", sound: "" },
                             { text: "Rocky 1", image: "imgDogNoHat", sound: "" },
                             { text: "Rocky 2", image: "imgDogSunGlasses", sound: "" },
@@ -265,28 +265,28 @@ class EpisodeData {
                         ],
                         choices: [
                             {
-                                label: "Rocky 1",
+                                label: "Song 1",
                                 reply: [
                                     { text: "Rocky would be disappointed...", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
                             {
-                                label: "Rocky 2",
+                                label: "Song 2",
                                 reply: [
                                     { text: "Rocky would be disappointed...", image: "", sound: "" }
                                 ],
-                                damage: 3
+                                damage: 0 
                             },
                             {
-                                label: "Rocky 3",
+                                label: "Song 3",
                                 reply: [
                                     { text: "Exactly!", image: "", sound: "" }
                                 ],
-                                damage: 0
+                                damage: 3 
                             },
                             {
-                                label: "Rocky 4",
+                                label: "Song 4",
                                 reply: [
                                     { text: "Rocky would be disappointed...", image: "", sound: "" }
                                 ],
