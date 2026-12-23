@@ -102,7 +102,7 @@ class EpisodeData {
                             {
                                 label: "But one of your elf told me I can only have one.",
                                 reply: [
-                                    { text: "Forget what he said! I'm the boss!", image: "", sound: "" },
+                                    { text: "What?! He shall be fired.", image: "", sound: "" },
                                     { text: "Open them all!", image: "", sound: "" }
                                 ],
                                 damage: 0
@@ -133,7 +133,7 @@ class EpisodeData {
                         ],
                         choices: [
                             {
-                                label: "How can I open box3? I don't know the password.",
+                                label: "How can I open box 3? I don't know the password.",
                                 reply: [
                                     { text: "Ahhh I see, you forgot your password!", image: "", sound: "" }
                                 ],
@@ -328,7 +328,7 @@ class EpisodeData {
                 outro: [
                     { text: "Certainly.", image: "", sound: "" },
                     { text: "I now verify that you are indeed Elizabete.", image: "", sound: "" },
-                    { text: "The password for box3 is your birthday. Unlock the box and open it by sliding the lid up.\n\nIt was a pleasure assisting you today!", image: "imgSlidingLid", sound: "" }
+                    { text: "The password for box 3 is your birthday. Unlock the box and open it by sliding the lid up.\n\nIt was a pleasure assisting you today!", image: "imgSlidingLid", sound: "" }
                 ]
             }
         ];
