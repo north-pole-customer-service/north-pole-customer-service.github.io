@@ -217,7 +217,7 @@ class EpisodeData {
                     {
                         bubbles: [
                             { text: "Now, question about your Dog.", image: "", sound: "" },
-                            { text: "Which one is REAL photo of Rocky?", image: "", sound: "" },
+                            { text: "Which photo did you take last year?", image: "", sound: "" },
                             { text: "Rocky 1", image: "imgDogNoHat", sound: "" },
                             { text: "Rocky 2", image: "imgDogSunGlasses", sound: "" },
                             { text: "Rocky 3", image: "imgDogOg", sound: "" },
@@ -227,28 +227,29 @@ class EpisodeData {
                             {
                                 label: "Rocky 1",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
                             {
                                 label: "Rocky 2",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
                             {
                                 label: "Rocky 3",
                                 reply: [
-                                    { text: "Exactly!", image: "", sound: "" }
+                                    { text: "Exactly!", image: "", sound: "" },
+                                    { text: "You took this photo last Christmas (2025).", image: "", sound: "" }
                                 ],
                                 damage: 0
                             },
                             {
                                 label: "Rocky 4",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "NO! You did not take this photo!", image: "", sound: "" }
                                 ],
                                 damage: 3
                             }
@@ -257,38 +258,39 @@ class EpisodeData {
                     {
                         bubbles: [
                             { text: "Ok, now the music.", image: "", sound: "" },
-                            { text: "Which song is not sang by Kanye West?", image: "", sound: "" },
-                            { text: "Song 1", image: "", sound: "sndKanyeGodIs" },
-                            { text: "Song 2", image: "", sound: "sndKanyeGodIs" },
+                            { text: "Which song is not sang by Kanye West AI?", image: "", sound: "" },
+                            { text: "Song 1", image: "", sound: "sndKanyeJesusWalk" },
+                            { text: "Song 2", image: "", sound: "sndTravisFollowGod" },
                             { text: "Song 3", image: "", sound: "sndKanyeGodIs" },
-                            { text: "Song 4", image: "", sound: "sndKanyeGodIs" }
+                            { text: "Song 4", image: "", sound: "sndKanyeFlashingLight" }
                         ],
                         choices: [
                             {
                                 label: "Song 1",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "'Jesus Walk' sang by Motown Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3
                             },
                             {
                                 label: "Song 2",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "Sharp ear!", image: "", sound: "" },
+                                    { text: "Yes, the song was 'Follow God' but covered by Kid Travis.", image: "", sound: "" }
                                 ],
                                 damage: 0 
                             },
                             {
                                 label: "Song 3",
                                 reply: [
-                                    { text: "Exactly!", image: "", sound: "" }
+                                    { text: "'God Is' sang by Blues Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3 
                             },
                             {
                                 label: "Song 4",
                                 reply: [
-                                    { text: "Rocky would be disappointed...", image: "", sound: "" }
+                                    { text: "'Flashing Light' sang by Jazz Kanye AI.", image: "", sound: "" }
                                 ],
                                 damage: 3
                             }
