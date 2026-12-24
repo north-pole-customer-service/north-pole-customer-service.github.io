@@ -14,12 +14,12 @@ this.onEnterFrame = function() {
     }
     if (_root.key == undefined) {
         _root.key = "error";
-        _root.gotoAndStop("chat");
-        _root.curr_episode = 0;
+        _root.gotoAndStop("wait");
         delete this.onEnterFrame;
     } 
     else if (_root.key == "intro") {
-        _root.gotoAndStop("wait");
+        _root.curr_episode = 0;
+        _root.gotoAndStop("chat");
         delete this.onEnterFrame;
     } 
     else if (_root.key == "coal_gift") {
@@ -45,8 +45,7 @@ this.onEnterFrame = function() {
         delete this.onEnterFrame;
 	  } 
     else if (_root.key == "santa_letter") {
-        _root.curr_episode = 0;
-        _root.gotoAndStop("chat");
+        _root.gotoAndStop("wait");
         delete this.onEnterFrame;
     } 
     else {

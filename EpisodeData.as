@@ -102,7 +102,7 @@ class EpisodeData {
                             {
                                 label: "But one of your elf told me I can only have one.",
                                 reply: [
-                                    { text: "What?! He shall be fired.", image: "", sound: "" },
+                                    { text: "That elf shall be fired.", image: "", sound: "" },
                                     { text: "Open them all!", image: "", sound: "" }
                                 ],
                                 damage: 0

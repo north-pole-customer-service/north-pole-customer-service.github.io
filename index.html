@@ -3,40 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruffle Flash Player</title>
+    <title>North Pole customer support</title>
     <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 </head>
 <body style="margin: 0; padding: 0; width: 100vw; width: 100dvw; height: 100vh; height: 100dvh; overflow: hidden; background: #222;">
 
     <script>
-        window.RufflePlayer = window.RufflePlayer || {};
-        window.RufflePlayer.config = {
-            letterbox: "on",
-            fontSources: ["malgun.ttf"],
-            defaultFonts: {
-                sans: ["Malgun Gothic"],
-                serif: ["Malgun Gothic"],
-                typewriter: ["Malgun Gothic"]
-            }
-        };
-
         window.addEventListener("load", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const key = urlParams.get("key") || "intro";
+
+            if (key === "santa_letter") {
+                const video = document.createElement("video");
+                video.src = "vid_message.mp4";
+                video.controls = true;
+                video.playsInline = true;
+                video.style.width = "100%";
+                video.style.height = "100%";
+                video.style.objectFit = "contain";
+                document.body.appendChild(video);
+                return;
+            }
+
+            window.RufflePlayer = window.RufflePlayer || {};
+            window.RufflePlayer.config = {
+                letterbox: "on",
+                fontSources: ["malgun.ttf"],
+                defaultFonts: {
+                    sans: ["Malgun Gothic"],
+                    serif: ["Malgun Gothic"],
+                    typewriter: ["Malgun Gothic"]
+                }
+            };
+
             const player = window.RufflePlayer.newest().createPlayer();
             player.style.width = "100%";
             player.style.height = "100%";
             document.body.appendChild(player);
 
-            const urlParams = new URLSearchParams(window.location.search);
-
             player.load({
                 url: "intro.swf",
-                parameters: {
-                    key: urlParams.get("key") || "intro"
-                }
+                parameters: { key }
             });
         });
     </script>
 
 </body>
 </html>
-
